@@ -36,7 +36,8 @@ public class Quarto {
     private TipoQuarto tipoQuarto;
 
     @Enumerated(EnumType.STRING)
-    private StatusQuarto status;
+    @Builder.Default
+    private StatusQuarto status = StatusQuarto.DISPONIVEL;
 
     private Boolean ativo;
 }

@@ -48,6 +48,7 @@ public class Reserva {
 
     private Integer diasTotais;
 
+    @Builder.Default
     private Boolean ativo = true;
     
 }
