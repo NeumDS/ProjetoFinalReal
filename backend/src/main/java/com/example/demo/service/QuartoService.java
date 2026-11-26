@@ -1,14 +1,17 @@
 package com.example.demo.service;
 
+import java.time.LocalDate;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
 
 import com.example.demo.dto.QuartoDTO;
 import com.example.demo.entity.Quarto;
+import com.example.demo.entity.StatusQuarto;
 import com.example.demo.entity.TipoQuarto;
 import com.example.demo.mapper.QuartoMapper;
 import com.example.demo.repository.QuartoRepository;
+import com.example.demo.repository.ReservaRepository;
 import com.example.demo.repository.TipoQuartoRepository;
 
 import jakarta.transaction.Transactional;
@@ -21,6 +24,7 @@ public class QuartoService {
     private final QuartoMapper mapper;
     private final QuartoRepository repository;
     private final TipoQuartoRepository repository2;
+    private final ReservaRepository reservaRepository;
 
     public List<QuartoDTO> listar() {
         return mapper.toDtoList(repository.findAll());
@@ -59,7 +63,33 @@ public class QuartoService {
 
         quarto.setNumero(requestDTO.numero());
         quarto.setTipoQuarto(tipoQuarto);
-        quarto.setStatus(requestDTO.status());
+       
+        if (requestDTO.status() == StatusQuarto.MANUTENCAO) {
+            quarto.setStatus(StatusQuarto.MANUTENCAO);
+        } else if (quarto.getStatus() == StatusQuarto.MANUTENCAO) {
+
+            LocalDate hoje = LocalDate.now();
+
+            boolean ocupado = reservaRepository
+                .existsByQuartoIdAndAtivoTrueAndDataCheckInLessThanEqualAndDataCheckOutGreaterThan(
+                id,
+                hoje,
+                hoje
+            );
+
+        quarto.setStatus(ocupado ? StatusQuarto.OCUPADO : StatusQuarto.DISPONIVEL);
+
+        } else {
+            LocalDate hoje = LocalDate.now();
+
+            boolean ocupado = reservaRepository
+                .existsByQuartoIdAndAtivoTrueAndDataCheckInLessThanEqualAndDataCheckOutGreaterThan(
+                id,
+                hoje,
+                hoje
+            );
+            quarto.setStatus(ocupado ? StatusQuarto.OCUPADO : StatusQuarto.DISPONIVEL);
+        }
 
         Quarto quartoAtualizado = repository.save(quarto);
 

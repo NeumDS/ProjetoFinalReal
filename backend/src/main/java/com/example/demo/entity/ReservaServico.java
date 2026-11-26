@@ -42,4 +42,8 @@ public class ReservaServico {
 
     private Boolean ativo;
 
+    public BigDecimal getSubtotal() {
+    return valorUnitario.multiply(BigDecimal.valueOf(quantidade));
+}
+
 }

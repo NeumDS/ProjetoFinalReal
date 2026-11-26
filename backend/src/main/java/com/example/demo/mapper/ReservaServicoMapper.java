@@ -19,7 +19,8 @@ public class ReservaServicoMapper {
             .servico(servico)
             .reserva(reserva)
             .quantidade(dto.quantidade())
-            .valorUnitario(dto.valorUnitario())
+            .valorUnitario(servico.getValorServico())
+            .ativo(true)
             .build();
 
          }
@@ -28,11 +29,12 @@ public class ReservaServicoMapper {
         if (entity == null) return null;
         return new ReservaServicoDTO(
             entity.getId(),
-            entity.getServico().getId(),
             entity.getReserva().getId(),
+            entity.getServico().getId(),
             entity.getQuantidade(),
-            entity.getValorUnitario()
-        );
+            entity.getValorUnitario(),
+            entity.getSubtotal()
+            );
     }
 
     public List<ReservaServicoDTO> toDtoList(List<ReservaServico> entities) {

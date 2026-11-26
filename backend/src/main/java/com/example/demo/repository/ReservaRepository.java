@@ -19,11 +19,17 @@ public interface ReservaRepository extends JpaRepository<Reserva, Long> {
     LocalDate dataCheackIn
    );
 
-   boolean existsByQuartoIdAndAtivoTrueAndDataCheckInLessThanAndDataCheckoutGreaterThanAndIdNot(
+   boolean existsByQuartoIdAndAtivoTrueAndDataCheckInLessThanAndDataCheckOutGreaterThanAndIdNot(
     Long quartoId,
     LocalDate dataCheckOut,
     LocalDate dataCheckIn,
     Long id
+   );
+ 
+   boolean existsByQuartoIdAndAtivoTrueAndDataCheckInLessThanEqualAndDataCheckOutGreaterThan(
+    Long quartoid,
+    LocalDate hoje,
+    LocalDate hoje2
    );
 
 }

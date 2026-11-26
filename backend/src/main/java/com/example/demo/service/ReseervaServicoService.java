@@ -26,7 +26,7 @@ public class ReseervaServicoService {
     private final ServicoRepository repository3;
 
     public List<ReservaServicoDTO> listar() {
-        return mapper.toDtoList(repository.findAll());
+        return mapper.toDtoList(repository.findByAtivoTrue());
     }
 
     @Transactional
@@ -49,7 +49,6 @@ public class ReseervaServicoService {
             .orElseThrow(() -> new RuntimeException("Serviço de reserva não encontrado"));
 
         reservaServico.setQuantidade(dto.quantidade());
-        reservaServico.setValorUnitario(dto.valorUnitario());
 
         ReservaServico reservaServicoAtualizada = repository.save(reservaServico);
 

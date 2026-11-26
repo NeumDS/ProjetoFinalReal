@@ -16,6 +16,7 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import java.time.LocalDate;
 
 @Entity 
 @Table (name = "reserva")
@@ -47,6 +48,10 @@ public class Reserva {
     private BigDecimal valorDiaria;
 
     private Integer diasTotais;
+
+    private LocalDate dataCheckIn;
+
+    private LocalDate dataCheckOut;
 
     @Builder.Default
     private Boolean ativo = true;

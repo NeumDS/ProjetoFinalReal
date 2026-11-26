@@ -8,7 +8,8 @@ public record ReservaServicoDTO(
     Long reservaId,
     Long servicoId,
     Integer quantidade,
-    BigDecimal valorUnitario
+    BigDecimal valorUnitario,
+    BigDecimal subtotal
     
 ) {
     

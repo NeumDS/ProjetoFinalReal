@@ -46,5 +46,7 @@ public class Pagamento {
     @ManyToOne 
     @JoinColumn (name = "reserva_id")
     private Reserva reserva;
+
+    private Boolean ativo;
     
 }

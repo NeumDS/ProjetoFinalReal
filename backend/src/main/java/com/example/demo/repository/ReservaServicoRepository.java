@@ -9,4 +9,6 @@
  public interface ReservaServicoRepository extends JpaRepository<ReservaServico, Long>{
     
     List<ReservaServico> findByAtivoTrue();
+
+    List<ReservaServico> findByReservaIdAndAtivoTrue(Long reservaId);
  }

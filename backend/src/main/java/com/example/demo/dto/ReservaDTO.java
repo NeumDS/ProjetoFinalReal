@@ -1,7 +1,10 @@
 package com.example.demo.dto;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.List;
+
+import com.example.demo.entity.StatusFinanceiroReserva;
 
 public record ReservaDTO(
 
@@ -11,7 +14,13 @@ public record ReservaDTO(
     List<PagamentoDTO> pagamentos,
     List<ReservaServicoDTO> servicos,
     BigDecimal valorDiaria,
-    Integer diasTotais
+    Integer diasTotais,
+    LocalDate dataCheckIn,
+    LocalDate dataCheckOut,
+    BigDecimal valorTotal,
+    BigDecimal valorPago,
+    BigDecimal saldoRestante,
+    StatusFinanceiroReserva statusFinanceiro
 
 ) {
     

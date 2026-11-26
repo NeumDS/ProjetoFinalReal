@@ -19,6 +19,7 @@ public class PagamentoMapper {
             .formaPagamento(dto.formaPagamento())
             .statusPagamento(dto.statusPagamento())
             .reserva(reserva)
+            .ativo(true)
             .build();
     }
 
