@@ -1,5 +1,11 @@
-
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import MainLayout from "./components/layout/MainLayout";
+import Dashboard from "./pages/Dashboard/Dashboard";
+import Quartos from "./pages/Quartos/Quartos";
+import Hospedes from "./pages/Hospedes/Hospedes";
+import Reservas from "./pages/Reservas/Reservas";
+import Servicos from "./pages/Servicos/Servicos";
+import TiposQuarto from "./pages/TiposQuarto/TiposQuarto";
 
 function App() {
   return (
@@ -7,12 +13,14 @@ function App() {
       <Routes>
         <Route path="/" element={<Navigate to="/dashboard" replace />} />
 
-        <Route path="/dashboard" element={<h1>Dashboard</h1>} />
-        <Route path="/quartos" element={<h1>Quartos</h1>} />
-        <Route path="/hospedes" element={<h1>Hóspedes</h1>} />
-        <Route path="/reservas" element={<h1>Reservas</h1>} />
-        <Route path="/servicos" element={<h1>Serviços</h1>} />
-        <Route path="/tipos-quarto" element={<h1>Tipos de Quarto</h1>} />
+        <Route element={<MainLayout />}>
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/quartos" element={<Quartos />} />
+          <Route path="/hospedes" element={<Hospedes />} />
+          <Route path="/reservas" element={<Reservas />} />
+          <Route path="/servicos" element={<Servicos />} />
+          <Route path="/tipos-quarto" element={<TiposQuarto />} />
+        </Route>
       </Routes>
     </BrowserRouter>
   );
