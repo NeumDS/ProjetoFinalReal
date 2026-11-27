@@ -9,8 +9,8 @@ import com.example.demo.entity.TipoQuarto;
 
 @Component
 public class TipoQuartoMapper {
-    
-    public TipoQuarto toEntity(TipoQuartoDTO dto) {  
+
+    public TipoQuarto toEntity(TipoQuartoDTO dto) {
         return TipoQuarto.builder()
             .nome(dto.nome())
             .descricao(dto.descricao())
@@ -22,12 +22,14 @@ public class TipoQuartoMapper {
 
     public TipoQuartoDTO toDto(TipoQuarto entity) {
         if (entity == null) return null;
+
         return new TipoQuartoDTO(
             entity.getId(),
             entity.getNome(),
             entity.getDescricao(),
             entity.getCapacidade(),
-            entity.getValorDiaria()      
+            entity.getValorDiaria(),
+            entity.getAtivo()
         );
     }
 

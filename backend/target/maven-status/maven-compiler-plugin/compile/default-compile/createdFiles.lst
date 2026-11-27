@@ -44,6 +44,7 @@ com\example\demo\mapper\PagamentoMapper.class
 com\example\demo\entity\StatusQuarto.class
 com\example\demo\controller\ReservaServicoController.class
 com\example\demo\mapper\HospedeMapper.class
+com\example\demo\exception\GlobalExceptionHandler.class
 com\example\demo\entity\TipoQuarto$TipoQuartoBuilder.class
 com\example\demo\repository\ServicoRepository.class
 com\example\demo\service\ReservaFinanceiroService$ResumoFinanceiro.class

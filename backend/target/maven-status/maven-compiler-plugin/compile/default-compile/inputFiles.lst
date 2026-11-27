@@ -26,6 +26,7 @@ C:\Users\dneum\OneDrive\Desktop\ProjetoFinalReal\backend\src\main\java\com\examp
 C:\Users\dneum\OneDrive\Desktop\ProjetoFinalReal\backend\src\main\java\com\example\demo\entity\StatusPagamento.java
 C:\Users\dneum\OneDrive\Desktop\ProjetoFinalReal\backend\src\main\java\com\example\demo\entity\StatusQuarto.java
 C:\Users\dneum\OneDrive\Desktop\ProjetoFinalReal\backend\src\main\java\com\example\demo\entity\TipoQuarto.java
+C:\Users\dneum\OneDrive\Desktop\ProjetoFinalReal\backend\src\main\java\com\example\demo\exception\GlobalExceptionHandler.java
 C:\Users\dneum\OneDrive\Desktop\ProjetoFinalReal\backend\src\main\java\com\example\demo\HospedagemApplication.java
 C:\Users\dneum\OneDrive\Desktop\ProjetoFinalReal\backend\src\main\java\com\example\demo\mapper\HospedeMapper.java
 C:\Users\dneum\OneDrive\Desktop\ProjetoFinalReal\backend\src\main\java\com\example\demo\mapper\PagamentoMapper.java

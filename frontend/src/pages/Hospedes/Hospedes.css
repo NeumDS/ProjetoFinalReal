@@ -1,0 +1,352 @@
+.hospedes-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  color: var(--text-primary);
+}
+
+.hospedes-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.hospedes-botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 15px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-size: 0.86rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--transition-fast),
+    border-color var(--transition-fast), color var(--transition-fast),
+    opacity var(--transition-fast);
+}
+
+.hospedes-botao:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.hospedes-botao--principal {
+  background-color: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: #ffffff;
+}
+
+.hospedes-botao--principal:hover:not(:disabled) {
+  background-color: #1d4ed8;
+  border-color: #1d4ed8;
+}
+
+.hospedes-botao--secundario {
+  background-color: var(--bg-surface);
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+.hospedes-botao--secundario:hover:not(:disabled) {
+  background-color: var(--bg-subtle);
+  border-color: var(--border-strong);
+}
+
+.hospedes-resumo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.hospedes-resumo-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 20px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+  box-shadow: var(--shadow-xs);
+}
+
+.hospedes-resumo-card span {
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+  font-weight: 500;
+}
+
+.hospedes-resumo-card strong {
+  color: var(--text-primary);
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.hospedes-conteudo {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.hospedes-lista-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.hospedes-contagem {
+  display: inline-block;
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+
+.hospedes-busca input {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.88rem;
+  outline: none;
+  transition: border-color var(--transition-fast);
+}
+
+.hospedes-busca input:focus {
+  border-color: var(--brand-primary);
+}
+
+.hospedes-tabela-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.hospedes-tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  text-align: left;
+}
+
+.hospedes-tabela th {
+  padding: 10px 12px;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid var(--border-color);
+  white-space: nowrap;
+}
+
+.hospedes-tabela td {
+  padding: 12px;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-primary);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.hospedes-tabela tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.hospedes-tabela td strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.hospedes-tabela tbody tr:hover {
+  background-color: var(--bg-subtle);
+}
+
+.hospedes-coluna-acao {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.hospedes-vazio {
+  padding: 40px 16px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.hospedes-vazio h3 {
+  margin: 0 0 8px;
+  color: var(--text-primary);
+}
+
+.hospedes-vazio p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.hospedes-status {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.hospedes-alerta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--danger-border);
+  border-radius: var(--radius-md);
+  background-color: var(--danger-bg);
+  color: var(--danger-text);
+  font-size: 0.88rem;
+}
+
+.hospedes-alerta button {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.hospedes-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background-color: rgba(15, 23, 42, 0.5);
+}
+
+.hospedes-modal {
+  width: 100%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 22px 24px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+  box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.16),
+    0 8px 10px -6px rgba(15, 23, 42, 0.08);
+}
+
+.hospedes-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.hospedes-modal-header h2 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.hospedes-modal-header p {
+  margin: 3px 0 0;
+  color: var(--text-muted);
+  font-size: 0.84rem;
+}
+
+.hospedes-modal-fechar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.hospedes-modal-fechar:hover {
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+.hospedes-formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hospedes-formulario label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.hospedes-formulario input {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.88rem;
+  outline: none;
+  transition: border-color var(--transition-fast);
+}
+
+.hospedes-formulario input:focus {
+  border-color: var(--brand-primary);
+}
+
+.hospedes-alerta--modal {
+  margin-top: 12px;
+}
+
+.hospedes-modal-acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+@media (max-width: 639px) {
+  .hospedes-resumo {
+    grid-template-columns: 1fr;
+  }
+
+  .hospedes-modal-acoes {
+    flex-direction: column-reverse;
+  }
+
+  .hospedes-modal-acoes .hospedes-botao {
+    width: 100%;
+  }
+}
+
+.hospedes-spin {
+  animation: hospedesSpin 0.9s linear infinite;
+}
+
+@keyframes hospedesSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -1,3 +1,4 @@
+
 package com.example.demo.entity;
 
 import java.math.BigDecimal;
@@ -13,17 +14,17 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-@Entity 
-@Table (name = "tipo_quarto")
+@Entity
+@Table(name = "tipo_quarto")
 @Getter
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
 public class TipoQuarto {
-    
-    @Id 
-    @GeneratedValue (strategy = GenerationType.IDENTITY)
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     private String nome;
@@ -34,5 +35,6 @@ public class TipoQuarto {
 
     private BigDecimal valorDiaria;
 
-    private Boolean ativo;
+    @Builder.Default
+    private Boolean ativo = true;
 }

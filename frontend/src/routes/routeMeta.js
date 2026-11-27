@@ -1,6 +1,7 @@
 import {
   DashboardIcon,
   GuestsIcon,
+  PaymentsIcon,
   ReservationsIcon,
   RoomsIcon,
   RoomTypesIcon,
@@ -37,10 +38,24 @@ export const APP_ROUTES = [
     icon: ReservationsIcon,
   },
   {
+    path: "/pagamentos",
+    label: "Pagamentos",
+    title: "Pagamentos",
+    subtitle: "Gerenciamento financeiro e recebimentos das reservas",
+    icon: PaymentsIcon,
+  },
+  {
     path: "/servicos",
     label: "Serviços",
     title: "Serviços",
     subtitle: "Serviços adicionais e comodidades oferecidas",
+    icon: ServicesIcon,
+  },
+  {
+    path: "/reserva-servicos",
+    label: "Serviços da Reserva",
+    title: "Serviços da Reserva",
+    subtitle: "Gerenciamento de serviços adicionados às reservas",
     icon: ServicesIcon,
   },
   {

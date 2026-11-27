@@ -11,9 +11,9 @@ import com.example.demo.entity.TipoQuarto;
 
 @Component
 public class QuartoMapper {
-    
-    public Quarto toEntity(QuartoDTO dto, TipoQuarto tipoQuarto){
-        
+
+    public Quarto toEntity(QuartoDTO dto, TipoQuarto tipoQuarto) {
+
         return Quarto.builder()
             .numero(dto.numero())
             .tipoQuarto(tipoQuarto)
@@ -22,23 +22,23 @@ public class QuartoMapper {
             .build();
     }
 
-    public QuartoDTO toDto(Quarto entity){
+    public QuartoDTO toDto(Quarto entity) {
         if (entity == null) return null;
 
         return new QuartoDTO(
             entity.getId(),
             entity.getNumero(),
             entity.getTipoQuarto().getId(),
-            entity.getStatus()
+            entity.getStatus(),
+            entity.getAtivo()
         );
     }
 
-    public List<QuartoDTO> toDtoList(List<Quarto> entities){
+    public List<QuartoDTO> toDtoList(List<Quarto> entities) {
         if (entities == null) return null;
 
         return entities.stream()
             .map(this::toDto)
             .toList();
     }
-
 }
